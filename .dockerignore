@@ -1,0 +1,12 @@
+.git
+.DS_Store
+.env
+.pytest_cache
+__pycache__
+*.pyc
+logs/*.log
+docker-compose.test.yml
+envs
+tests
+z_docs
+z_test_set

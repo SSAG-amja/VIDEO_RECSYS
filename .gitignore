@@ -1,0 +1,14 @@
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+.DS_Store
+logs/*.log
+!.gitkeep
+.env
+.env.local
+envs/
+docker-compose.test.yml
+tests/
+z_docs/
+z_test_set/

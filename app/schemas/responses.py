@@ -1,0 +1,45 @@
+from datetime import datetime
+from enum import StrEnum
+
+from pydantic import BaseModel
+
+
+class RecommendationMode(StrEnum):
+    ALL = "all"
+    SUBSCRIBED_ONLY = "subscribed_only"
+
+
+class InteractionAction(StrEnum):
+    PASSED = "passed"
+    PINNED = "pinned"
+    WATCHED = "watched"
+
+
+class RecommendationResponse(BaseModel):
+    user_id: int
+    mode: RecommendationMode
+    movie_ids: list[int]
+
+
+class InteractionCreate(BaseModel):
+    user_id: int
+    movie_id: int
+    action: InteractionAction
+
+
+class InteractionResponse(BaseModel):
+    status: str
+    user_id: int
+    movie_id: int
+    action: InteractionAction
+
+
+class ColdStartRequest(BaseModel):
+    user_id: int
+
+
+class ColdStartResponse(BaseModel):
+    status: str
+    user_id: int
+    inserted_count: int
+    created_at: datetime
