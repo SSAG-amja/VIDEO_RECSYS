@@ -19,6 +19,11 @@ class RecommendationResponse(BaseModel):
     user_id: int
     mode: RecommendationMode
     movie_ids: list[int]
+    limit: int
+    offset: int
+    count: int
+    has_more: bool
+    source: str
 
 
 class InteractionCreate(BaseModel):

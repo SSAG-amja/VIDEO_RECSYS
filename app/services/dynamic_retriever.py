@@ -70,14 +70,23 @@ class OnboardingProfile:
     favorite_director_ids: list[int]
 
 
+# 2026.05.23 김호영
+# 동적 후보 조회에 제외 movie id 목록을 전달해 중복 추천을 줄인다.
 def find_contextual_candidates(
     db: Session,
     *,
     genre_ids: list[int] | None = None,
     ott_ids: list[int] | None = None,
     limit: int = 100,
+    excluded_movie_ids: set[int] | None = None,
 ) -> list[Movie]:
-    return find_contextual_movies(db, genre_ids=genre_ids, ott_ids=ott_ids, limit=limit)
+    return find_contextual_movies(
+        db,
+        genre_ids=genre_ids,
+        ott_ids=ott_ids,
+        limit=limit,
+        excluded_movie_ids=excluded_movie_ids,
+    )
 
 
 def build_cold_start_pool(db: Session, payload: ColdStartRequest, pool_size: int = 500) -> int:

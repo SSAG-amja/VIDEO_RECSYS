@@ -5,12 +5,15 @@ from app.models.mapping import MovieGenreMapping, MovieOttMapping
 from app.models.movie import Movie
 
 
+# 2026.05.23 김호영
+# 동적 추천 후보 조회 시 이미 소비되었거나 추천된 영화 id를 제외한다.
 def find_contextual_movies(
     db: Session,
     *,
     genre_ids: list[int] | None = None,
     ott_ids: list[int] | None = None,
     limit: int = 100,
+    excluded_movie_ids: set[int] | None = None,
 ) -> list[Movie]:
     stmt = select(Movie).distinct()
 
@@ -25,6 +28,9 @@ def find_contextual_movies(
             .where(MovieOttMapping.is_streaming.is_(True))
             .where(MovieOttMapping.ott_id.in_(ott_ids))
         )
+
+    if excluded_movie_ids:
+        stmt = stmt.where(Movie.id.not_in(excluded_movie_ids))
 
     stmt = stmt.where(Movie.adult.is_(False)).order_by(desc(Movie.popularity)).limit(limit)
     return list(db.scalars(stmt).all())
